@@ -51,7 +51,7 @@ export interface FunctionExecution {
   status: ExecutionStatus;
   startedAt: string;
   completedAt?: string;
-  duration: number;
+  duration?: number;
   memoryUsed?: number;
   initiator: string;
   input?: Record<string, unknown>;
@@ -65,8 +65,8 @@ export interface TraceSpan {
   id: string;
   name: string;
   startTime: number;
-  endTime: number;
-  duration: number;
+  endTime?: number;
+  duration?: number;
   status: ExecutionStatus;
   parentId?: string;
   metadata?: Record<string, unknown>;

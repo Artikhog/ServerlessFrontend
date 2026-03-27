@@ -215,7 +215,7 @@ export function Dashboard() {
                     <TableCell>
                       {format(new Date(execution.startedAt), 'dd MMM HH:mm:ss', { locale: ru })}
                     </TableCell>
-                    <TableCell>{(execution.duration / 1000).toFixed(2)} с</TableCell>
+                    <TableCell>{(execution.duration ?? 1000 / 1000).toFixed(2)} с</TableCell>
                     <TableCell>{getStatusBadge(execution.status)}</TableCell>
                     <TableCell>{execution.initiator}</TableCell>
                   </TableRow>

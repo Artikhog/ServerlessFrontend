@@ -30,6 +30,8 @@ import {
   MemoryStick,
   Timer,
   HardDrive,
+  Copy,
+  LoaderCircle,
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
@@ -44,6 +46,7 @@ import {
   BarChart,
   Bar,
 } from 'recharts';
+import { toast } from 'sonner';
 
 // Mock chart data
 const mockInvocationData = [
@@ -117,6 +120,11 @@ export function FunctionDetails() {
         return null;
     }
   };
+
+  const handleCopyOutput = async (output: string) => {
+    await navigator.clipboard.writeText(output);
+    toast.success("Результат вызова скопирован в буффер обмена")
+  }
 
   const getLanguageBadge = (language: string) => {
     switch (language) {
@@ -301,6 +309,7 @@ export function FunctionDetails() {
                       <TableHead>Длительность</TableHead>
                       <TableHead>Статус</TableHead>
                       <TableHead>Инициатор</TableHead>
+                      <TableHead>Результат вызова</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -324,9 +333,19 @@ export function FunctionDetails() {
                           <TableCell>
                             {format(new Date(execution.startedAt), 'dd MMM HH:mm:ss', { locale: ru })}
                           </TableCell>
-                          <TableCell>{(execution.duration / 1000).toFixed(2)} с</TableCell>
+                          <TableCell>{execution.duration ? <>{(execution.duration / 1000).toFixed(2)} c</>:
+                            <LoaderCircle className="animate-spin animate-infinite" />}</TableCell>
                           <TableCell>{getStatusBadge(execution.status)}</TableCell>
                           <TableCell>{execution.initiator}</TableCell>
+                          <TableCell className="flex gap-1 items-center">
+                            {
+                              execution.output ? <>
+                                <div className="truncate max-w-20" title={JSON.stringify(execution.output)}>{JSON.stringify(execution.output)}</div>
+                                <Button variant="outline" size="icon-sm" onClick={() => handleCopyOutput(JSON.stringify(execution.output))}><Copy /></Button>
+                              </> :
+                                <LoaderCircle className="animate-spin animate-infinite" />
+                            }
+                          </TableCell>
                         </TableRow>
                       ))
                     )}
@@ -346,7 +365,7 @@ export function FunctionDetails() {
             <CardContent>
               <CodeEditor
                 value={func.code}
-                onChange={() => {}}
+                onChange={() => { }}
                 language={func.language}
                 height="500px"
                 readOnly

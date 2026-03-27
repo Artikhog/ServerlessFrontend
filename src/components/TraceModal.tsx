@@ -125,7 +125,7 @@ export function TraceModal({ correlationId, isOpen, onClose }: TraceModalProps) 
               </div>
               <div>
                 <span className="text-muted-foreground">Длительность:</span>
-                <span className="ml-2 font-medium">{(execution.duration / 1000).toFixed(2)} с</span>
+                <span className="ml-2 font-medium">{(execution.duration ?? 1000 / 1000).toFixed(2)} с</span>
               </div>
               <div>
                 <span className="text-muted-foreground">Инициатор:</span>
@@ -169,7 +169,7 @@ export function TraceModal({ correlationId, isOpen, onClose }: TraceModalProps) 
                 <div className="space-y-2">
                   {trace.spans.map((span) => {
                     const depth = span.parentId ? 1 : 0;
-                    const barStyle = getBarStyle(span.startTime, span.duration, trace.totalDuration);
+                    const barStyle = getBarStyle(span.startTime, span.duration ?? 1000, trace.totalDuration);
                     
                     return (
                       <div key={span.id} className="flex items-center gap-4">

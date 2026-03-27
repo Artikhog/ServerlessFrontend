@@ -45,6 +45,7 @@ import {
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 const CRON_PRESETS = [
   { label: 'Каждую минуту', value: '* * * * *' },
@@ -58,6 +59,7 @@ const CRON_PRESETS = [
 
 export function Schedules() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [payloadModalOpen, setPayloadModalOpen] = useState(false);
@@ -240,13 +242,22 @@ export function Schedules() {
                 </div>
 
                 <div className="flex items-center justify-between mt-4 pt-4 border-t">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => showPayload(schedule.payload)}
-                  >
-                    Payload
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => navigate(`/functions/${schedule.functionId}`)}
+                    >
+                      Function
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => showPayload(schedule.payload)}
+                    >
+                      Payload
+                    </Button>
+                  </div>
                   <Button
                     variant="ghost"
                     size="icon"
